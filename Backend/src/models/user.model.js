@@ -1,3 +1,4 @@
+// models/User.js
 const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
@@ -23,8 +24,8 @@ const userSchema = new mongoose.Schema(
     },
     userType: {
       type: String,
-      enum: ['buyer', 'seller'],
-      default: 'buyer',
+      enum: ['buyer', 'seller', 'both'],
+      default: 'both',
     },
     profilePic: {
       type: String,
@@ -58,6 +59,28 @@ const userSchema = new mongoose.Schema(
     isActive: {
       type: Boolean,
       default: true,
+    },
+    rating: {
+      type: Number,
+      default: 0,
+      min: 0,
+      max: 5,
+    },
+    totalSales: {
+      type: Number,
+      default: 0,
+    },
+    totalPurchases: {
+      type: Number,
+      default: 0,
+    },
+    memberSince: {
+      type: Date,
+      default: Date.now,
+    },
+    verified: {
+      type: Boolean,
+      default: false,
     },
   },
   { 

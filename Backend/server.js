@@ -6,12 +6,18 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const cors = require("cors");
 const authRoutes = require('./src/routes/auth.route');
+const bookRoutes = require('./src/routes/book.route');
 
 
 app.use(
   cors({
     origin: "http://localhost:3000",
     credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    //alow same site cookie
+    optionsSuccessStatus: 200,
+    
   })
 );
 
@@ -22,6 +28,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Use Routes
 app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/book', bookRoutes);
 //app.use('/api/v1/users', require('./src/routes/user.route'));
 
 
