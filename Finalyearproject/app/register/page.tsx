@@ -82,11 +82,7 @@ export default function Register() {
       setSuccess('Account created successfully! Redirecting...');
       
       setTimeout(() => {
-        if (formData.userType === 'seller') {
-          router.push('/seller-dashboard');
-        } else {
-          router.push('/');
-        }
+        router.push('/login');
       }, 1500);
       
     } catch (err: any) {

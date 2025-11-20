@@ -1,23 +1,16 @@
-
 'use client';
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { useAuth } from '@/hook/useAuth'; // Import the hook
+import { authUtils } from '@/utils/auth'; // Import utilities
 
 export default function Header() {
-  const [user, setUser] = useState<any>(null);
+  const { user, logout } = useAuth();
   const [cartCount, setCartCount] = useState(3);
 
-  useEffect(() => {
-    // Check if user is logged in
-    const userData = localStorage.getItem('user');
-    if (userData) {
-      setUser(JSON.parse(userData));
-    }
-  }, []);
-
   const handleLogout = () => {
-    localStorage.removeItem('user');
-    setUser(null);
+    console.log('🚪 Header - Logout clicked');
+    logout();
     window.location.href = '/';
   };
 
@@ -66,20 +59,28 @@ export default function Header() {
             {user ? (
               <div className="flex items-center space-x-4">
                 <div className="flex items-center space-x-2">
-                  <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
-                    <i className="ri-user-line text-gray-600"></i>
+                  <div 
+                    className={`w-8 h-8 ${authUtils.getAvatarColor(user.fullName)} rounded-full flex items-center justify-center text-white font-semibold text-sm shadow-md`}
+                    title={user.fullName}
+                  >
+                    {authUtils.getInitials(user.fullName)}
                   </div>
                   <div className="hidden md:block">
                     <div className="text-sm font-medium text-gray-900">{user.fullName || user.email}</div>
                     <div className="text-xs text-gray-500 capitalize">{user.userType}</div>
                   </div>
                 </div>
-                <Link href={user.userType === 'seller' ? '/seller-dashboard' : '/buyer-dashboard'} className="text-gray-700 hover:text-blue-600 transition-colors cursor-pointer">
+                <Link 
+                  href={user.userType === 'seller' ? '/seller-dashboard' : '/buyer-dashboard'} 
+                  className="text-gray-700 hover:text-blue-600 transition-colors cursor-pointer"
+                  title="Dashboard"
+                >
                   <i className="ri-dashboard-line text-xl"></i>
                 </Link>
                 <button 
                   onClick={handleLogout}
-                  className="text-gray-700 hover:text-blue-600 transition-colors cursor-pointer"
+                  className="text-gray-700 hover:text-red-600 transition-colors cursor-pointer"
+                  title="Logout"
                 >
                   <i className="ri-logout-circle-line text-xl"></i>
                 </button>

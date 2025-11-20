@@ -123,6 +123,30 @@ function BrowseContent() {
     return true;
   });
 
+  // Sorting: compute a sorted copy (do NOT mutate filteredBooks)
+const sortedBooks = [...filteredBooks].sort((a, b) => {
+  const sortBy = filters.sortBy;
+
+  switch (sortBy) {
+    case 'price-low':
+      return a.price - b.price;
+
+    case 'price-high':
+      return b.price - a.price;
+
+    case 'rating':
+      return b.rating - a.rating;
+
+    case 'relevance':
+    default:
+      // Keep original order (use index in original books array)
+      const idxA = books.findIndex(book => book.id === a.id);
+      const idxB = books.findIndex(book => book.id === b.id);
+      return idxA - idxB;
+  }
+});
+
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
@@ -268,9 +292,9 @@ function BrowseContent() {
 
             {/* Books Grid */}
             <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-              {filteredBooks.map((book) => (
-                <BookCard key={book.id} {...book} />
-              ))}
+              {sortedBooks.map((book) => (
+                    <BookCard key={book.id} {...book} />
+                      ))}
             </div>
 
             {filteredBooks.length === 0 && (

@@ -18,7 +18,8 @@ export default function Login() {
     setError('');
     setIsLoading(true);
     
-    // Validate form
+    console.log('🔐 Login attempt:', { email: formData.email, userType: formData.userType });
+    
     if (!formData.email || !formData.password) {
       setError('Please fill in all fields');
       setIsLoading(false);
@@ -31,6 +32,7 @@ export default function Login() {
         headers: {
           'Content-Type': 'application/json',
         },
+        credentials: 'include', // Important for cookies
         body: JSON.stringify({
           email: formData.email,
           password: formData.password,
@@ -38,6 +40,7 @@ export default function Login() {
       });
 
       const data = await response.json();
+      console.log('📥 Login response:', data);
 
       if (!response.ok) {
         throw new Error(data.message || 'Login failed');
@@ -50,7 +53,7 @@ export default function Login() {
         return;
       }
 
-      // Store user data and token
+      // Store user data and token in BOTH localStorage AND set cookie
       const userData = {
         id: data.user.id,
         email: data.user.email,
@@ -62,18 +65,39 @@ export default function Login() {
         isLoggedIn: true
       };
       
-      sessionStorage.setItem('user', JSON.stringify(userData));
-      sessionStorage.setItem('token', data.token);
+      console.log('💾 Storing user data:', userData);
       
-      // Redirect based on user type
-      if (data.user.userType === 'seller') {
-        router.push('/seller-dashboard');
-      } else {
-        router.push('/');
+      // Use authUtils if available, otherwise manual storage
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('user', JSON.stringify(userData));
+        localStorage.setItem('token', data.token);
+        
+        // Set cookie for middleware
+        document.cookie = `token=${data.token}; path=/; max-age=${60 * 60 * 24 * 7}`;
+        document.cookie = `user=${encodeURIComponent(JSON.stringify(userData))}; path=/; max-age=${60 * 60 * 24 * 7}`;
+        
+        console.log('🍪 Cookies set');
+        console.log('💾 LocalStorage check:', localStorage.getItem('user') ? 'SUCCESS' : 'FAILED');
+        
+        // Trigger custom event to notify Header component
+        window.dispatchEvent(new Event('userLogin'));
+        console.log('📢 Dispatched userLogin event');
+        
+        console.log('🎯 Redirecting to:', data.user.userType === 'seller' ? '/seller-dashboard' : '/');
       }
+      
+      // Small delay to ensure localStorage is written before navigation
+      setTimeout(() => {
+        // Redirect based on user type
+        if (data.user.userType === 'seller') {
+          router.push('/seller-dashboard');
+        } else {
+          router.push('/');
+        }
+      }, 100);
     } catch (err: any) {
+      console.error('❌ Login error:', err);
       setError(err.message || 'Login failed. Please check your credentials and try again.');
-      console.error('Login error:', err);
     } finally {
       setIsLoading(false);
     }

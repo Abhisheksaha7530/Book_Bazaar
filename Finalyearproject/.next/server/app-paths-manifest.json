@@ -1,8 +1,7 @@
 {
-  "/browse/page": "app/browse/page.js",
-  "/login/page": "app/login/page.js",
-  "/resources/page": "app/resources/page.js",
-  "/register/page": "app/register/page.js",
   "/page": "app/page.js",
-  "/sell/page": "app/sell/page.js"
+  "/resources/page": "app/resources/page.js",
+  "/login/page": "app/login/page.js",
+  "/sell/page": "app/sell/page.js",
+  "/browse/page": "app/browse/page.js"
 }
