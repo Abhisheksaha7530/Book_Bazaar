@@ -1,7 +1,11 @@
 "use client";
+import Head from 'next/head';
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
 export default function Sell() {
+  const router = useRouter();
+
   const [formData, setFormData] = useState({
     title: '',
     author: '',
@@ -28,13 +32,12 @@ export default function Sell() {
   const [successMsg, setSuccessMsg] = useState('');
 
   const subjects = [
-    'Computer Science', 'Engineering', 'Mathematics', 'Physics',
-    'Chemistry', 'Biology', 'Business', 'Economics', 'Psychology', 'Other'
+    'Computer Science', 'Engineering', 'Mathematics','Commerce', 'Business', 'Economics', 'Psychology', 'Other'
   ];
 
-  const courses = ['B.Tech', 'B.Sc', 'M.Tech', 'M.Sc', 'MBA', 'BBA', 'BCA', 'MCA'];
+  const courses = ['B.Tech', 'B.Sc', 'M.Tech', 'M.Sc', 'GATE', 'B.Com', 'M.Com', 'MBA', 'BBA', 'BCA', 'MCA'];
   
-  const semesters = ['1', '2', '3', '4', '5', '6', '7', '8'];
+  const semesters = ['0','1', '2', '3', '4', '5', '6', '7', '8'];
 
   const conditions = [
     { value: 'Like New', label: 'Like New', desc: 'No visible wear, like brand new' },
@@ -156,7 +159,7 @@ export default function Sell() {
 
       if (result.success) {
         setSuccessMsg('Book listed successfully!');
-        // Reset form
+        // Reset form and redirect after short delay
         setTimeout(() => {
           setFormData({
             title: '',
@@ -178,6 +181,8 @@ export default function Sell() {
           });
           setImages([]);
           setPreviews([]);
+          // REDIRECT TO HOME
+          router.push('/');
         }, 1500);
       }
     } catch (err) {
@@ -189,6 +194,10 @@ export default function Sell() {
   };
 
   return (
+    <>
+      <Head>
+        <title>Sell a Book | BookHub</title>
+      </Head>
     <div className="min-h-screen bg-gray-50 p-8">
       <div className="max-w-2xl mx-auto">
         <div className="mb-8">

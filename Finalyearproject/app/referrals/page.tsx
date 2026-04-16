@@ -1,5 +1,6 @@
 
 'use client';
+import Head from 'next/head';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import { useState } from 'react';
@@ -38,6 +39,10 @@ export default function Referrals() {
   };
 
   return (
+    <>
+      <Head>
+        <title>Referrals | BookHub</title>
+      </Head>
     <div className="min-h-screen bg-gray-50">
       <Header />
       

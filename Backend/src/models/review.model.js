@@ -1,67 +1,72 @@
-// models/Review.js
-const mongoose = require("mongoose");
+// src/models/review.model.js
+const mongoose = require('mongoose');
 
 const reviewSchema = new mongoose.Schema(
   {
+    // "book" ya "seller"
+    type: {
+      type: String,
+      enum: ['book', 'seller'],
+      required: true,
+    },
+
+    rating: {
+      type: Number,
+      min: 1,
+      max: 5,
+      required: true,
+    },
+
+    title: {
+      type: String,
+      trim: true,
+    },
+
+    comment: {
+      type: String,
+      trim: true,
+      maxlength: 1000,
+    },
+
+    // jisne review diya
+    reviewer: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+    },
+    reviewerName: {
+      type: String,
+      trim: true,
+    },
+
+    // ---------- BOOK review fields ----------
     book: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Book',
-      required: true,
     },
-    buyer: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'User',
-      required: true,
-    },
+    bookTitle: String,
+    bookAuthor: String,
+
+    // ---------- SELLER review fields ----------
     seller: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
-      required: true,
     },
-    order: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Order',
-      required: true,
-    },
-    rating: {
-      type: Number,
-      required: true,
-      min: 1,
-      max: 5,
-    },
-    comment: {
-      type: String,
-      required: true,
-      maxlength: 1000,
-    },
+    sellerName: String,
+
     verified: {
       type: Boolean,
-      default: true, // True if from actual purchase
+      default: false,
     },
-    helpful: {
+
+    helpfulCount: {
       type: Number,
       default: 0,
     },
   },
-  { 
-    timestamps: true 
-  }
+  { timestamps: true }
 );
 
-// Prevent duplicate reviews - one review per user per book
-reviewSchema.index({ book: 1, buyer: 1 }, { unique: true });
+reviewSchema.index({ type: 1, book: 1, seller: 1 });
+reviewSchema.index({ rating: -1, createdAt: -1 });
 
-// Update book average rating after review
-reviewSchema.post('save', async function() {
-  const Book = mongoose.model('Book');
-  const reviews = await mongoose.model('Review').find({ book: this.book });
-  
-  const avgRating = reviews.reduce((sum, rev) => sum + rev.rating, 0) / reviews.length;
-  
-  await Book.findByIdAndUpdate(this.book, {
-    averageRating: avgRating,
-    totalReviews: reviews.length,
-  });
-});
-
-module.exports = mongoose.model("Review", reviewSchema);
+module.exports = mongoose.model('Review', reviewSchema);

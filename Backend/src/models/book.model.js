@@ -27,7 +27,7 @@ const bookSchema = new mongoose.Schema(
     },
     language: {
       type: String,
-      default: 'English',
+      default: "English",
     },
     pages: {
       type: Number,
@@ -44,6 +44,8 @@ const bookSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+
+    // 💰 Sell price info
     price: {
       type: Number,
       required: true,
@@ -54,9 +56,10 @@ const bookSchema = new mongoose.Schema(
       required: true,
       min: 0,
     },
+
     condition: {
       type: String,
-      enum: ['Like New', 'Good', 'Fair', 'Poor'],
+      enum: ["Like New", "Good", "Fair", "Poor"],
       required: true,
     },
     conditionDetails: {
@@ -68,25 +71,35 @@ const bookSchema = new mongoose.Schema(
       required: true,
       maxlength: 2000,
     },
-    features: [{
-      type: String,
-    }],
+    features: [
+      {
+        type: String,
+      },
+    ],
     images: {
       type: [String],
-      validator: function(v){
-        return v.length <= 5;
-      }
+      validate: {
+        validator: function (v) {
+          return !v || v.length <= 5;
+        },
+        message: "You can upload maximum 5 images",
+      },
     },
+
+    // 👤 Seller
     seller: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'User',
+      ref: "User",
       required: true,
     },
+
+    // 📦 Inventory status – ab yahan "rented" bhi add kiya
     status: {
       type: String,
-      enum: ['available', 'sold', 'reserved', 'inactive'],
-      default: 'available',
+      enum: ["available", "sold", "reserved", "inactive", "rented"],
+      default: "available",
     },
+
     featured: {
       type: Boolean,
       default: false,
@@ -101,14 +114,49 @@ const bookSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+
+    // 🟣 🔥 RENTAL FIELDS (Scope of Innovation ka rental system)
+
+    // kya yeh book rent ke liye available hai?
+    isRentable: {
+      type: Boolean,
+      default: false,
+    },
+
+    // kitna security deposit lenge (₹)
+    depositAmount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    // per day rent (₹) – chahe to later per week kar sakte ho
+    rentPerDay: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    // currently kis user ne rent ki hui hai (null => free)
+    currentlyRentedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
+
+    // kis date tak return karna hai (auto tracking)
+    rentDueDate: {
+      type: Date,
+      default: null,
+    },
   },
-  { 
-    timestamps: true 
+  {
+    timestamps: true,
   }
 );
 
 // Index for search optimization
-bookSchema.index({ title: 'text', author: 'text', subject: 'text', course: 'text' });
+bookSchema.index({ title: "text", author: "text", subject: "text", course: "text" });
 bookSchema.index({ seller: 1, status: 1 });
 bookSchema.index({ price: 1 });
 

@@ -1,4 +1,5 @@
 'use client';
+import Head from 'next/head';
 import Header from '../../components/Header';
 import { useState, useEffect } from 'react';
 
@@ -152,6 +153,10 @@ export default function OrderTracking() {
   };
 
   return (
+    <>
+      <Head>
+        <title>Order Tracking | BookHub</title>
+      </Head>
     <div className="min-h-screen bg-gray-50">
       <Header />
       

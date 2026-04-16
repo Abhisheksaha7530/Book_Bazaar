@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export",
+  // ❌ output: "export",   // is line ko hata diya / comment kar diya
+
   images: {
     unoptimized: true,
   },

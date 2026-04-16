@@ -1,0 +1,13 @@
+node_modules/
+package-lock.json
+
+Finalyearproject/.next/
+Finalyearproject/node_modules/
+Finalyearproject/.env
+Finalyearproject/.env.local
+
+Backend/node_modules/
+Backend/.env
+Backend/.env.local
+
+.DS_Store

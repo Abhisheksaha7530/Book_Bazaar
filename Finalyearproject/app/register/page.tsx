@@ -1,4 +1,5 @@
 'use client';
+import Head from 'next/head';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -101,6 +102,10 @@ export default function Register() {
   };
 
   return (
+    <>
+      <Head>
+        <title>Register | BookHub</title>
+      </Head>
     <div className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4">
       <div className="max-w-2xl w-full space-y-8">
         <div className="text-center">

@@ -1,8 +1,13 @@
 
 'use client';
+// import Head from 'next/head';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import { useState } from 'react';
+
+export const metadata = {
+  title: "Book Alerts | BookHub",
+};
 
 export default function BookAlerts() {
   const [alerts, setAlerts] = useState([
@@ -57,6 +62,10 @@ export default function BookAlerts() {
   };
 
   return (
+    <>
+      {/* <Head>
+        <title>Book Alerts | BookHub</title>
+      </Head> */}
     <div className="min-h-screen bg-gray-50">
       <Header />
       
@@ -292,5 +301,6 @@ export default function BookAlerts() {
 
       <Footer />
     </div>
+    </>
   );
 }

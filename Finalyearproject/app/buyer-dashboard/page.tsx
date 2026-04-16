@@ -1,5 +1,6 @@
 
 'use client';
+import Head from 'next/head';
 import Header from '../../components/Header';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
@@ -140,6 +141,10 @@ export default function BuyerDashboard() {
   };
 
   return (
+    <>
+      <Head>
+        <title>Buyer Dashboard | BookHub</title>
+      </Head>
     <div className="min-h-screen bg-gray-50">
       <Header />
 
